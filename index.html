@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#F0574B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>第十一届凤凰花季毕业影展 · 影片海报索引</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- 全站底色：主视觉同色系渐变 -->
+<div class="bg"></div>
+
+<!-- 第一级：封面 -->
+<section id="view-cover" class="view active">
+  <img class="cover-img cover-v" src="assets/cover-v.jpeg" alt="第十一届凤凰花季毕业影展主视觉">
+  <img class="cover-img cover-h" src="assets/cover-h.jpeg" alt="第十一届凤凰花季毕业影展主视觉">
+  <div class="cover-shade"></div>
+  <button class="enter-btn" id="enterBtn"><span>进入影展</span><span class="enter-arrow">›</span></button>
+</section>
+
+<!-- 第二级：四大类目录 -->
+<section id="view-cats" class="view">
+  <header class="topbar">
+    <button class="nav-btn" data-action="cover">返回封面</button>
+    <h1 class="topbar-title">影片分类</h1>
+  </header>
+  <div class="cat-grid" id="catGrid"></div>
+</section>
+
+<!-- 第三级：影片列表 -->
+<section id="view-list" class="view">
+  <header class="topbar">
+    <button class="nav-btn" data-action="cats">回到总目录</button>
+    <h1 class="topbar-title" id="listTitle">剧情片</h1>
+  </header>
+  <div class="film-grid" id="filmGrid"></div>
+</section>
+
+<!-- 第四级：海报长图 -->
+<section id="view-poster" class="view">
+  <header class="poster-bar">
+    <div class="poster-bar-left">
+      <button class="nav-btn" id="btnBackCat">回到单元</button>
+      <button class="nav-btn" id="btnBackCats">回到总目录</button>
+    </div>
+    <div class="poster-meta">
+      <span class="poster-title" id="posterTitle"></span>
+    </div>
+  </header>
+  <div class="poster-stage" id="stage"></div>
+  <button class="flip-hint flip-prev" id="flipPrev" aria-label="上一张">‹</button>
+  <button class="flip-hint flip-next" id="flipNext" aria-label="下一张">›</button>
+</section>
+
+<!-- 横屏专用：可收起的两级目录条 -->
+<aside id="sidebar" class="sidebar collapsed">
+  <button class="sb-toggle" id="sbToggle"><span>目录</span></button>
+  <div class="sb-body" id="sbBody"></div>
+</aside>
+
+<!-- 手势引导与末张提醒 -->
+<div id="toast" class="toast"></div>
+
+<script src="js/films.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,352 @@
+/* 第十一届凤凰花季毕业影展 · 影片海报索引
+   配色取自横竖版主视觉：珊瑚红 → 紫罗兰 → 宝蓝
+   按钮背景取自影片明信片，保留原图亮度，文字靠投影保证可读 */
+
+:root{
+  --grad: linear-gradient(118deg,#F8403A 0%,#F6744E 18%,#D96FA6 38%,#9B6FD2 58%,#6C6BDC 78%,#5571E8 100%);
+  --ink:#FFF6EC;
+  --ink-2:rgba(255,246,236,.74);
+  --ink-3:rgba(255,246,236,.52);
+  --glass:rgba(255,246,236,.12);
+  --glass-line:rgba(255,246,236,.34);
+  --deep:rgba(20,10,32,.72);
+  --c-drama:#F0574B;
+  --c-doc:#A874DC;
+  --c-short:#7B78E6;
+  --c-aigc:#5A84F0;
+  --bar-h:64px;
+  --safe-t:env(safe-area-inset-top,0px);
+  --safe-b:env(safe-area-inset-bottom,0px);
+  --font:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Source Han Sans SC",sans-serif;
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;margin:0;padding:0;}
+body{
+  font-family:var(--font);color:var(--ink);
+  background:#7B4FB8;overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit;}
+img{display:block;}
+
+/* 全站底色 + 翻页背面共用的主视觉渐变 */
+.bg{position:fixed;inset:0;z-index:-1;background:var(--grad);}
+.bg::after{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 22% 12%,rgba(255,224,190,.26),transparent 52%),
+    radial-gradient(ellipse at 82% 86%,rgba(70,100,235,.26),transparent 55%),
+    linear-gradient(to bottom,rgba(30,12,44,.05),rgba(30,12,44,.22));
+}
+
+/* ------------------------------------------------------------ 视图切换 */
+.view{
+  position:fixed;inset:0;z-index:1;
+  display:flex;flex-direction:column;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .36s ease,visibility .36s ease;
+}
+.view.active{opacity:1;visibility:visible;pointer-events:auto;}
+#view-cover{z-index:1;display:block;}
+#view-cats{z-index:2;}
+#view-list{z-index:3;}
+#view-poster{z-index:4;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none;}
+
+/* ------------------------------------------------------------ 第一级 封面 */
+.cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;}
+.cover-v{display:block;}
+.cover-h{display:none;}
+@media (orientation:landscape){.cover-v{display:none;}.cover-h{display:block;}}
+.cover-shade{
+  position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to bottom,transparent 52%,rgba(28,12,42,.58) 100%);
+}
+.enter-btn{
+  position:absolute;left:50%;bottom:calc(58px + var(--safe-b));transform:translateX(-50%);
+  display:flex;align-items:center;gap:14px;
+  padding:15px 34px;border-radius:999px;
+  background:rgba(255,246,236,.14);border:1px solid var(--glass-line);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  font-size:18px;letter-spacing:5px;font-weight:600;white-space:nowrap;
+  box-shadow:0 8px 28px rgba(30,10,50,.24);
+  animation:floatBtn 2.8s ease-in-out infinite;
+}
+.enter-arrow{font-size:26px;line-height:1;letter-spacing:0;opacity:.9;}
+@keyframes floatBtn{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(-6px);}}
+#view-cover{cursor:pointer;}
+
+/* ------------------------------------------------------------ 通用顶部条 */
+.topbar{
+  flex:0 0 auto;display:flex;align-items:center;gap:14px;
+  padding:calc(16px + var(--safe-t)) 20px 16px;
+}
+.nav-btn{
+  flex:0 0 auto;padding:9px 16px;border-radius:11px;
+  background:var(--glass);border:1px solid var(--glass-line);
+  font-size:14px;font-weight:600;letter-spacing:.5px;color:var(--ink);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  transition:background .2s,transform .2s;
+}
+.nav-btn:hover{background:rgba(255,246,236,.24);}
+.nav-btn:active{transform:scale(.95);}
+.topbar-title{margin:0;font-size:25px;font-weight:700;letter-spacing:4px;}
+
+/* 第二级目录页：沿用最终版主视觉作背景 */
+#view-cats{
+  background-image:url("../assets/cover-v.jpeg");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+}
+#view-cats::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(24,10,42,.26),rgba(24,10,42,.44));
+}
+#view-cats .topbar,#view-cats .cat-grid{position:relative;z-index:1;}
+#view-cats .topbar{background:linear-gradient(to bottom,rgba(24,10,42,.42),transparent);}
+
+/* ------------------------------------------------------------ 第二级 四大类 */
+.cat-grid{
+  flex:1;display:grid;grid-template-columns:1fr;gap:18px;
+  align-content:center;padding:8px 24px 26px;
+  width:100%;max-width:620px;margin:0 auto;
+}
+@media (orientation:landscape){
+  .cat-grid{grid-template-columns:repeat(2,1fr);max-width:860px;gap:20px;}
+}
+.cat-card{
+  position:relative;min-height:92px;padding:18px 26px;
+  border-radius:20px;text-align:left;overflow:hidden;
+  background:var(--glass);border:1px solid var(--glass-line);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  transition:transform .22s ease,background .22s ease;
+}
+.cat-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c);}
+.cat-card::after{
+  content:"";position:absolute;right:-30px;top:-40px;width:150px;height:150px;border-radius:50%;
+  background:var(--c);opacity:.22;filter:blur(4px);
+}
+.cat-card:hover{transform:translateY(-3px);background:rgba(255,246,236,.2);}
+.cat-card:active{transform:scale(.98);}
+.cat-card .cn{position:relative;font-size:21px;font-weight:700;letter-spacing:3px;}
+.cat-card .go{position:absolute;right:24px;top:50%;transform:translateY(-50%);font-size:32px;opacity:.8;}
+
+/* ------------------------------------------------------------ 第三级 影片列表 */
+.film-grid{
+  flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  display:grid;grid-template-columns:1fr;gap:16px;align-content:start;
+  width:100%;max-width:720px;margin:0 auto;
+  padding:4px 20px calc(28px + var(--safe-b));
+}
+@media (orientation:landscape){
+  .film-grid{grid-template-columns:repeat(2,1fr);max-width:1040px;gap:16px;}
+}
+.film-card{
+  position:relative;display:block;width:100%;height:76px;
+  border-radius:16px;overflow:hidden;text-align:left;
+  border:1px solid var(--glass-line);
+  box-shadow:0 6px 20px rgba(24,8,44,.22);
+  transition:transform .2s ease,border-color .2s ease;
+}
+.film-card:hover{transform:translateY(-2px);border-color:rgba(255,246,236,.72);}
+.film-card:active{transform:scale(.985);}
+.film-card .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+/* 只在文字所在的底部做极淡压暗，整图保留明信片原本亮度 */
+.film-card .shade{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(10,6,20,.22) 0%,rgba(10,6,20,0) 62%);
+}
+.film-card .txt{
+  position:absolute;inset:0;padding:0 18px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.film-card .t{
+  font-size:22px;font-weight:700;letter-spacing:1px;line-height:1.25;
+  white-space:nowrap;text-align:center;max-width:100%;
+  text-shadow:0 2px 6px rgba(0,0,0,.46),0 0 18px rgba(0,0,0,.39),0 1px 2px rgba(0,0,0,.43),
+    -1px -1px 2px rgba(0,0,0,.36),1px 1px 2px rgba(0,0,0,.36);
+}
+.film-card .s{
+  margin-top:4px;font-size:14px;letter-spacing:1px;color:rgba(255,246,236,.96);
+  white-space:nowrap;text-align:center;max-width:100%;
+  text-shadow:0 2px 6px rgba(0,0,0,.92),0 0 14px rgba(0,0,0,.75),
+    -1px -1px 2px rgba(0,0,0,.7),1px 1px 2px rgba(0,0,0,.7);
+}
+
+/* ------------------------------------------------------------ 第四级 海报页
+   滚动必须是「flex 流内、纯 2D」的容器：此前一串 position:absolute 祖先 +
+   常驻 preserve-3d / will-change 会让 wheel 与触摸事件到达但不产生滚动，
+   并把整张超长图顶成 GPU 合成层（马赛克 + 卡顿）。3D 只在翻页的 620ms 内启用。 */
+.poster-bar{
+  position:relative;flex:0 0 auto;z-index:30;
+  height:calc(var(--bar-h) + var(--safe-t));
+  padding:var(--safe-t) 14px 0;
+  display:flex;align-items:center;gap:12px;
+  /* 去掉 backdrop-filter：长图滚动时每帧重采样背景会造成明显卡顿 */
+  background:linear-gradient(to bottom,rgba(20,10,34,.94),rgba(20,10,34,.86));
+  border-bottom:1px solid rgba(255,246,236,.16);
+}
+.poster-bar-left{display:flex;gap:9px;flex:0 0 auto;}
+/* 左上两个返回按钮：加大加粗 + 圆角方框 */
+.poster-bar .nav-btn{
+  padding:10px 14px;font-size:16px;font-weight:700;letter-spacing:.5px;
+  border-radius:11px;border:1px solid rgba(255,246,236,.92);
+  background:rgba(255,246,236,.18);
+}
+.poster-bar .nav-btn:hover{background:rgba(255,246,236,.3);}
+.poster-meta{
+  flex:1;min-width:0;text-align:right;
+  display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:2px;
+}
+.poster-title{
+  font-size:16px;font-weight:700;letter-spacing:.5px;line-height:1.25;
+  text-align:right;text-shadow:0 2px 8px rgba(0,0,0,.75);
+}
+
+/* 与影片列表同构：flex:1 + min-height:0 的流内滚动容器 */
+.poster-stage{
+  position:relative;flex:1 1 auto;min-height:0;width:100%;
+  overflow-y:auto;overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+}
+@media (orientation:landscape){.poster-stage{width:70%;margin:0 auto;}}
+
+/* 静止状态：页是普通流元素，长图在文档流里撑开滚动高度 */
+.sheet{position:relative;width:100%;}
+.face{position:relative;width:100%;}
+.face-front{position:relative;}
+.face-back{display:none;}
+.poster-scroll{position:relative;width:100%;min-height:100%;background:transparent;}
+/* 图片完整解码后才淡入，避免渐进式 JPEG 的低清/马赛克阶段与解码卡顿 */
+.poster-scroll img{
+  display:block;width:100%;height:auto;
+  opacity:0;transition:opacity .3s ease;
+}
+.poster-scroll img.ready{opacity:1;}
+.poster-loading{
+  position:relative;width:100%;height:60vh;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--ink-2);font-size:15px;letter-spacing:2px;
+  pointer-events:none;
+}
+
+/* 仅在翻页期间启用 3D 合成层；背面为主视觉同色系渐变 */
+.poster-stage.flipping{overflow:hidden;perspective:1800px;-webkit-perspective:1800px;}
+.poster-stage.flipping .sheet{
+  position:absolute;top:0;left:0;width:100%;height:100%;
+  transform-style:preserve-3d;-webkit-transform-style:preserve-3d;
+  will-change:transform;
+}
+.poster-stage.flipping .face{
+  position:absolute;inset:0;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+}
+.poster-stage.flipping .face-front{transform:translateZ(.5px);overflow:hidden;}
+.poster-stage.flipping .face-back{
+  display:block;transform:rotateY(180deg);
+  background:var(--grad);
+  box-shadow:inset 0 0 90px rgba(24,8,44,.32);
+}
+.poster-stage.flipping .face-back::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse at 30% 25%,rgba(255,226,196,.32),transparent 58%),
+             radial-gradient(ellipse at 78% 78%,rgba(64,96,232,.3),transparent 58%);
+}
+
+/* 翻边动画：沿竖直侧边整页翻转，无卷角 */
+.sheet.z-top{z-index:2;}
+.sheet.z-under{z-index:1;}
+.sheet.flip-out{
+  transform-origin:left center;
+  transform:rotateY(-180deg);
+  transition:transform .62s cubic-bezier(.45,.05,.25,1);
+}
+.sheet.flip-in-prep{transform-origin:left center;transform:rotateY(-180deg);}
+.sheet.flip-in{
+  transform-origin:left center;
+  transform:rotateY(0deg);
+  transition:transform .62s cubic-bezier(.45,.05,.25,1);
+}
+
+/* 桌面端翻页箭头（移动端隐藏，靠手势） */
+.flip-hint{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:25;
+  width:34px;height:62px;border-radius:10px;display:none;
+  background:rgba(20,10,34,.5);border:1px solid var(--glass-line);
+  color:var(--ink);font-size:30px;line-height:1;
+  transition:background .2s,opacity .25s;
+}
+.flip-hint:hover{background:rgba(20,10,34,.6);}
+.flip-hint:disabled{opacity:.24;cursor:default;}
+.flip-prev{left:8px;}
+.flip-next{right:8px;}
+@media (hover:hover) and (pointer:fine){.flip-hint{display:block;}}
+
+/* ------------------------------------------------------------ 横屏左侧目录条 */
+.sidebar{display:none;}
+@media (orientation:landscape){
+  .sidebar{
+    display:flex;position:fixed;left:0;bottom:0;z-index:60;
+    top:calc(var(--bar-h) + var(--safe-t));
+    width:44px;transition:width .3s ease;
+    background:rgba(20,10,36,.72);
+    backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    border-right:1px solid var(--glass-line);
+  }
+  .sidebar:not(.collapsed){width:clamp(170px,20vw,240px);}
+  .sb-toggle{
+    flex:0 0 44px;width:44px;height:100%;
+    writing-mode:vertical-rl;text-orientation:upright;
+    font-size:15px;letter-spacing:6px;color:var(--ink);
+    border-right:1px solid rgba(255,246,236,.14);
+  }
+  .sb-toggle:hover{background:rgba(255,246,236,.1);}
+  .sb-body{flex:1;min-width:0;overflow-y:auto;padding:calc(10px + var(--safe-t)) 8px 20px;display:none;}
+  .sidebar:not(.collapsed) .sb-body{display:block;}
+  .sb-group{margin-bottom:4px;border-radius:10px;overflow:hidden;}
+  .sb-cat{
+    width:100%;text-align:left;padding:11px 13px;font-size:15px;font-weight:600;letter-spacing:2px;
+    border-left:3px solid var(--c);background:rgba(255,246,236,.07);border-radius:8px;
+  }
+  .sb-cat:hover{background:rgba(255,246,236,.16);}
+  .sb-films{display:none;padding:4px 0 6px 8px;}
+  .sb-group.open .sb-films{display:block;}
+  .sb-film{
+    display:block;width:100%;text-align:left;padding:8px 9px;
+    font-size:13px;line-height:1.4;color:var(--ink-2);border-radius:6px;
+  }
+  .sb-film:hover{background:rgba(255,246,236,.12);color:var(--ink);}
+  .sb-film.cur{color:var(--ink);font-weight:700;background:rgba(255,246,236,.16);}
+}
+
+/* ------------------------------------------------------------ 手势引导 / 末张提醒 */
+.toast{
+  position:fixed;left:50%;bottom:calc(76px + var(--safe-b));z-index:100;
+  transform:translateX(-50%) translateY(10px);
+  padding:13px 26px;border-radius:999px;white-space:nowrap;
+  font-size:15px;letter-spacing:2px;
+  background:rgba(20,10,34,.82);border:1px solid var(--glass-line);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  box-shadow:0 8px 28px rgba(20,6,40,.32);
+  opacity:0;pointer-events:none;
+  transition:opacity .38s ease,transform .38s ease;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* 竖屏海报页：顶部条加高，保证「单元·片名」完整可读、不截断 */
+@media (orientation:portrait){
+  .poster-bar{height:calc(70px + var(--safe-t));}
+  .poster-bar .nav-btn{font-size:15px;padding:9px 11px;}
+  .poster-meta{gap:3px;}
+  .poster-title{max-width:calc(100vw - 224px);font-size:16px;line-height:1.3;}
+}
+
+/* 小屏横屏微调 */
+@media (orientation:landscape) and (max-height:480px){
+  .poster-title{font-size:15px;}
+  .topbar{padding-top:calc(10px + var(--safe-t));}
+  .film-card{height:65px;}
+  .enter-btn{bottom:calc(24px + var(--safe-b));padding:11px 24px;font-size:15px;}
+  .poster-bar .nav-btn{font-size:15px;padding:8px 11px;}
+}
